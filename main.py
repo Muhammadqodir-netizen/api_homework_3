@@ -11,8 +11,6 @@ models.Base.metadata.create_all(engine)
 app = FastAPI()
 
 
-# ---------------- COURSE CRUD ----------------
-
 @app.post("/courses/", response_model=schemas.CourseResponse)
 def create_course(course: schemas.CourseCreate, db: Session = Depends(get_db)):
     new_course = models.Course(**course.model_dump())
@@ -68,8 +66,6 @@ def delete_course(course_id: int, db: Session = Depends(get_db)):
     return {"message": "Course o'chirildi"}
 
 
-# ---------------- STUDENT CRUD ----------------
-
 @app.post("/students/", response_model=schemas.StudentResponse)
 def create_student(student: schemas.StudentCreate, db: Session = Depends(get_db)):
     new_student = models.Student(**student.model_dump())
@@ -124,9 +120,6 @@ def delete_student(student_id: int, db: Session = Depends(get_db)):
     db.commit()
 
     return {"message": "Student o'chirildi"}
-
-
-# ---------------- RUN SERVER ----------------
 
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)
